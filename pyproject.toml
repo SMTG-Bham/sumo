@@ -43,7 +43,7 @@ dependencies = [
   "scipy>=1.13",
   "h5py",
   "pymatgen>=2020.10.20",
-  "phonopy>=2.7.0",
+  "phonopy>=2.46.0",
   "matplotlib>=3.2.0",
   "seekpath",
   "castepxbin>=0.3.1",

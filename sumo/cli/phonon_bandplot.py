@@ -28,17 +28,7 @@ import matplotlib as mpl
 
 mpl.use("Agg")
 from matplotlib import rcParams
-from phonopy.units import (
-    AMU,
-    EV,
-    Angstrom,
-    CmToEv,
-    PlanckConstant,
-    THzToCm,
-    VaspToTHz,
-    pi,
-    sqrt,
-)
+from phonopy.physical_units import get_physical_units
 from pymatgen.io.phonopy import get_ph_bs_symm_line
 from pymatgen.io.vasp.inputs import Poscar
 from pymatgen.phonon.bandstructure import PhononBandStructureSymmLine
@@ -54,7 +44,11 @@ __maintainer__ = "Alex Ganose"
 __email__ = "alexganose@googlemail.com"
 __date__ = "Jan 17, 2018"
 
-VaspToEv = sqrt(EV / AMU) / Angstrom / (2 * pi) * PlanckConstant  # [eV] 6.46541380e-2
+_units = get_physical_units()
+VaspToTHz = _units.DefaultToTHz  # [THz] 15.633302
+THzToCm = _units.THzToCm  # [cm^-1]
+CmToEv = _units.CmToEv  # [eV]
+VaspToEv = VaspToTHz * _units.THzToEv  # [eV] 6.46541380e-2
 VaspToCm = VaspToTHz * THzToCm  # [cm^-1] 521.47083
 
 

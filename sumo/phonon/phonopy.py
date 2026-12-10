@@ -9,8 +9,8 @@ import logging
 import sys
 
 from phonopy import Phonopy, file_IO
+from phonopy.physical_units import get_physical_units
 from phonopy.structure.cells import determinant
-from phonopy.units import Bohr, Hartree, VaspToTHz
 from pymatgen.io.phonopy import get_phonopy_structure
 
 
@@ -20,7 +20,7 @@ def load_phonopy(
     dim,
     symprec=1e-5,
     primitive_matrix=None,
-    factor=VaspToTHz,
+    factor=get_physical_units().DefaultToTHz,
     symmetrise=True,
     born=None,
     write_fc=False,
@@ -41,7 +41,7 @@ def load_phonopy(
             structure. Should be provided as a 3x3 :obj:`list` of :obj:`float`.
             Alternatively the str 'auto' may be provided.
         factor (:obj:`float`, optional): The conversion factor for phonon
-            frequency. Defaults to :obj:`phonopy.units.VaspToTHz`.
+            frequency. Defaults to phonopy's ``DefaultToTHz`` (VASP units).
         symmetrise (:obj:`bool`, optional): Symmetrise the force constants.
             Defaults to ``True``.
         born (:obj:`str`, optional): Path to file containing Born effective
@@ -103,7 +103,8 @@ def load_phonopy(
             phonon._primitive, symprec=symprec, filename=born
         )
         # set the nac unit conversion factor manual,  specific to VASP
-        nac_params["factor"] = Hartree * Bohr
+        units = get_physical_units()
+        nac_params["factor"] = units.Hartree * units.Bohr
         phonon.nac_params = nac_params
 
     if write_fc == "hdf5":
