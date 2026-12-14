@@ -264,8 +264,8 @@ def phonon_bandplot(
                 is_mesh_symmetry=False,
             )
             phonon.run_total_dos()
-            tdos = phonon.get_total_dos_dict()
-            dos = np.column_stack((tdos["frequency_points"], tdos["total_dos"]))
+            tdos = phonon.total_dos
+            dos = np.column_stack((tdos.frequency_points, tdos.dos))
 
     plotter = SPhononBSPlotter(bs)
     plt = plotter.get_plot(
