@@ -257,16 +257,15 @@ def phonon_bandplot(
         if isfile(dos):
             dos = np.genfromtxt(dos, comments="#")
         elif dos:
-            phonon.set_mesh(
+            phonon.run_mesh(
                 qmesh,
                 is_gamma_center=False,
-                is_eigenvectors=True,
+                with_eigenvectors=True,
                 is_mesh_symmetry=False,
             )
-            phonon.set_total_DOS()
-            dos_freq, dos_val = phonon.get_total_DOS()
-            dos = np.zeros((len(dos_freq), 2))
-            dos[:, 0], dos[:, 1] = dos_freq, dos_val
+            phonon.run_total_dos()
+            tdos = phonon.get_total_dos_dict()
+            dos = np.column_stack((tdos["frequency_points"], tdos["total_dos"]))
 
     plotter = SPhononBSPlotter(bs)
     plt = plotter.get_plot(
