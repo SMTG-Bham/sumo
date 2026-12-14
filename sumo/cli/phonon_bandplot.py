@@ -254,7 +254,7 @@ def phonon_bandplot(
             logging.error("Cannot use phonon DOS without Phonopy")
             sys.exit()
 
-        if isfile(dos):
+        if isinstance(dos, str) and isfile(dos):
             dos = np.genfromtxt(dos, comments="#")
         elif dos:
             phonon.run_mesh(
