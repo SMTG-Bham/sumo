@@ -40,6 +40,7 @@ def load_phonopy(
             required when the conventional cell was used as the starting
             structure. Should be provided as a 3x3 :obj:`list` of :obj:`float`.
             Alternatively the str 'auto' may be provided.
+            Defaults to using the input cell unchanged.
         factor (:obj:`float`, optional): The conversion factor for phonon
             frequency. Defaults to phonopy's ``DefaultToTHz`` (VASP units).
         symmetrise (:obj:`bool`, optional): Symmetrise the force constants.
@@ -53,6 +54,10 @@ def load_phonopy(
             ``force_constants.hdf5`` file will be written. Defaults to
             ``False`` (force constants not written).
     """
+    if primitive_matrix is None:
+        # phonopy v4 treats None as "auto"; "P" keeps the input cell unchanged
+        primitive_matrix = "P"
+
     unitcell = get_phonopy_structure(structure)
     num_satom = determinant(dim) * len(unitcell)
 
