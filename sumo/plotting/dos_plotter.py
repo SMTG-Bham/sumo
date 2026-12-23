@@ -12,7 +12,7 @@ import matplotlib.pyplot
 from matplotlib.ticker import AutoMinorLocator
 from pymatgen.electronic_structure.core import Spin
 
-from sumo.electronic_structure.dos import sort_orbitals
+from sumo.electronic_structure.dos import orbital_label, sort_orbitals
 from sumo.plotting import (
     colour_cache,
     draw_themed_line,
@@ -212,7 +212,7 @@ class SDOSPlotter:
             for orb in sort_orbitals(el_pdos):
                 dmax = max(max(d[mask]) for d in el_pdos[orb].densities.values())
                 ymax = dmax if dmax > ymax else ymax
-                label = None if dmax < cutoff else f"{el} ({orb})"
+                label = None if dmax < cutoff else f"{el} ({orbital_label(orb)})"
                 colour, cache = get_cached_colour(el, orb, colours, cache=cache)
                 el_lines.append(
                     {
