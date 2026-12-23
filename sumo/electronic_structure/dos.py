@@ -363,6 +363,7 @@ def sort_orbitals(element_pdos):
         "dz2",
         "dxz",
         "dx2",
+        "dx2_y2",
         "f",
         "f_3",
         "f_2",
@@ -380,6 +381,25 @@ def sort_orbitals(element_pdos):
             sorted_keys.append(key)
 
     return sorted_keys
+
+
+_ORBITAL_DISPLAY_NAMES = {"dx2": "dx2-dy2", "dx2_y2": "dx2-dy2"}
+
+
+def orbital_label(orbital):
+    """Get the conventional display name for an orbital.
+
+    VASP (and older pymatgen versions) name the d(x2-y2) orbital ``dx2``, and
+    newer pymatgen versions ``dx2_y2``; this returns the conventional
+    ``dx2-dy2`` for use in legends. Other names are unchanged.
+
+    Args:
+        orbital (str): The orbital name, e.g. ``'dx2'``.
+
+    Returns:
+        str: The label to display.
+    """
+    return _ORBITAL_DISPLAY_NAMES.get(orbital, orbital)
 
 
 def _scissor_dos(dos, band, scissor):

@@ -79,3 +79,19 @@ class GetColourTestCase(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DosLegendLabelTestCase(unittest.TestCase):
+    def test_dx2_legend_label(self):
+        """The d(x2-y2) orbital should be labelled dx2-dy2 in the legend."""
+        from sumo.electronic_structure.dos import load_dos
+
+        vr_path = os.path.join(ilr_files("tests"), "data", "Cs2SnBr6", "vasprun.xml.gz")
+        dos, pdos = load_dos(
+            vr_path, elements={"Sn": ("d",)}, lm_orbitals={"Sn": ("d",)}
+        )
+        plotter = sumo.plotting.dos_plotter.SDOSPlotter(dos, pdos)
+        plot_data = plotter.dos_plot_data(legend_cutoff=0, plot_total=False)
+        labels = [line["label"] for line in plot_data["lines"][0]]
+        self.assertIn("Sn (dx2-dy2)", labels)
+        self.assertNotIn("Sn (dx2)", labels)
