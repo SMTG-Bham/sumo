@@ -61,8 +61,8 @@ def get_projections_by_branches(bs, selection, normalise=None):
 
             projections[band_index][kpoint_index]
 
-        If there are no projections in the band structure, then an array of
-        zeros is returned for each spin.
+    Raises:
+        ValueError: If the band structure has no orbital projection data.
     """
     spins = bs.bands.keys()
     projections = get_projections(bs, selection, normalise=normalise)
@@ -124,8 +124,8 @@ def get_projections(bs, selection, normalise=None):
 
             projections[band_index][kpoint_index]
 
-        If there are no projections in the band structure, then an array of
-        zeros is returned for each spin.
+    Raises:
+        ValueError: If the band structure has no orbital projection data.
     """
     spins = bs.bands.keys()
     nbands = bs.nb_bands
@@ -142,6 +142,11 @@ def get_projections(bs, selection, normalise=None):
     # really frustrating format, namely:
     #     {spin: [band_index][kpoint_index]{element: {orbital: projection}}}
     all_proj = bs.get_projections_on_elements_and_orbitals(dictio)
+    if not all_proj:
+        raise ValueError(
+            "No orbital projection data found in the band structure. "
+            "For VASP, check the LORBIT setting in INCAR."
+        )
 
     # Make a defaultdict of defaultdicts
     dict_proj = defaultdict(lambda: defaultdict(dict))
